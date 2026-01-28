@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+{% block title %}{{ movie.title }} - PythonFlix{% endblock %}
+
+{% block content %}
+<div class="row">
+  <div class="col-md-4">
+    {% if movie.poster_path %}
+      <img src="{{ movie.poster_path }}" alt="{{ movie.title }}" class="img-fluid">
+    {% else %}
+      <img src="{{ url_for('static', filename='img/placeholder.png') }}" class="img-fluid" alt="Sin imagen">
+    {% endif %}
+  </div>
+
+  <div class="col-md-8">
+    <h1>{{ movie.title }}</h1>
+    <p class="text-muted">
+      {{ movie.category.name if movie.category else 'Sin categoría' }}
+      · {{ movie.duration }} min
+    </p>
+    <p>{{ movie.synopsis or 'Sin sinopsis.' }}</p>
+
+    <!-- Botones dinámicos -->
+    <div class="mt-3">
+      <!-- Vista -->
+      <form action="{{ url_for('catalog.toggle_watched', media_type='movie', media_id=movie.id) }}" method="post" style="display:inline">
+        <button type="submit" class="btn {% if relation and relation.viewed %}btn-success{% else %}btn-outline-primary{% endif %} btn-sm">
+          {% if relation and relation.viewed %}
+            Vista
+          {% else %}
+            Marcar como vista
+          {% endif %}
+        </button>
+      </form>
+
+      <!-- Favorita -->
+      <form action="{{ url_for('catalog.toggle_favorite', media_type='movie', media_id=movie.id) }}" method="post" style="display:inline">
+         <button type="submit" class="btn {% if relation and relation.favorite %}btn-warning{% else %}btn-outline-danger{% endif %} btn-sm">
+          {% if relation and relation.favorite %}
+            Favorita
+          {% else %}
+            Marcar como favorita
+          {% endif %}
+         </button>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+

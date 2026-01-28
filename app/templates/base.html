@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title>{% block title %}PythonFlix{% endblock %}</title>
+
+    <!-- Bootswatch Lux (estilo base con Bootstrap 5) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootswatch@5/dist/lux/bootstrap.min.css">
+
+  <!-- Mi CSS personalizado -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-primary mb-4">
+    <div class="container">
+      <!-- Logo / marca -->
+      <a class="navbar-brand nav-brand" href="{{ url_for('catalog.get_home') }}">PythonFlix</a>
+
+      <!-- Botón hamburguesa (para móviles) -->
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+              data-bs-target="#navmenu" aria-controls="navmenu"
+              aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <!-- Links del menú -->
+      <div class="collapse navbar-collapse" id="navmenu">
+        <ul class="navbar-nav me-auto d-flex align-items-lg-center text-start">
+          <!-- Clases de Bootstrap:
+               nav-item: cada ítem de la lista
+               nav-link: estilo visual para links en navbar -->
+          <li class="nav-item"><a class="nav-link" href="{{ url_for('catalog.get_movies') }}">Películas</a></li>
+          <li class="nav-item"><a class="nav-link" href="{{ url_for('catalog.get_series') }}">Series</a></li>
+          {% if current_user.is_authenticated %}
+            <li class="nav-item"><a class="nav-link" href="{{ url_for('catalog.get_favorites') }}">Favoritos</a></li>
+            <li class="nav-item"><a class="nav-link" href="{{ url_for('catalog.get_watched') }}">Vistos</a></li>
+            {% if current_user.role == 'admin' %}
+            <li class="nav-item">
+              <a class="nav-link" href="{{ url_for('admin.dashboard') }}">Panel Admin</a>
+            </li>
+            {% endif %}
+          {% else %}
+            <li class="nav-item"><a class="nav-link" href="{{ url_for('auth.login') }}">Iniciar sesión</a></li>
+            <li class="nav-item"><a class="nav-link" href="{{ url_for('auth.register') }}">Registrarse</a></li>
+          {% endif %}
+        </ul>
+
+        <!-- Buscador -->
+        <form class="d-flex" role="search" action="{{ url_for('catalog.search') }}" method="get">
+          <!-- form-control: estilo Bootstrap para inputs -->
+          <!-- me-2: margen-end (derecha) -->
+           <input class="form-control form-control-sm me-2 search-input" type="search" name="query" placeholder="Buscar..." aria-label="Buscar">
+          <!-- btn + btn-light: botón estilo claro -->
+          <button class="btn btn-light" type="submit">Buscar</button>
+        </form>
+
+      {% if current_user.is_authenticated %}
+        <div class="d-flex align-items-center user-area ms-lg-2 mt-2 mt-lg-0">
+          <span class="text-white me-2 username">{{ current_user.username }}</span>
+          <a href="{{ url_for('auth.logout') }}" class="btn btn-outline-danger btn-sm">Cerrar sesión</a>
+        </div>
+      {% endif %}
+      </div>
+    </div>
+  </nav>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <main class="container mb-5">
+    <!-- Bloque donde cada página insertará su contenido -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="flash-messages">
+          {% for category, message in messages %}
+            <div class="alert alert-{{ category }}">{{ message }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-light text-muted py-3 mt-auto">
+    <div class="container text-center small">
+      PythonFlix — Proyecto curso · Hecho con Flask y Bootstrap Lux
+    </div>
+  </footer>
+
+  <!-- JS de Bootstrap -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

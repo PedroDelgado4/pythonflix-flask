@@ -1,0 +1,38 @@
+# 🎬 Pythonflix
+
+Aplicación web desarrollada con **Flask** como proyecto final del curso de Python.
+
+Simula una plataforma básica de gestión de contenidos, aplicando conceptos de backend, rutas, templates y base de datos.
+
+## 🛠️ Tecnologías utilizadas
+- Python 3
+- Flask
+- HTML / CSS
+- SQLite
+
+## 🚀 Funcionalidades
+- Estructura MVC con Flask
+- Rutas dinámicas
+- Renderizado de templates
+- Gestión básica de datos
+
+## ▶️ Cómo ejecutar el proyecto
+
+1. Crear entorno virtual
+```bash
+python -m venv .venv
+```
+2. Activar entorno virtual (cmd)
+
+```bash
+.venv\\Scripts\\activate
+````
+3. Instalar dependencias
+````bash 
+pip install -r requirements.txt
+````
+
+4. Ejecutar aplicación
+```bash
+python main.py
+```

@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Administrar Series{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Series</h2>
+    <a href="{{ url_for('admin.new_series') }}" class="btn btn-success">+ Añadir Serie</a>
+  </div>
+
+  <table class="table table-striped align-middle">
+    <thead>
+      <tr>
+        <th>Título</th>
+        <th>Categoría</th>
+        <th>Episodios</th>
+        <th>Temporadas</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for s in series %}
+      <tr>
+        <td>{{ s.title }}</td>
+        <td>{{ s.category.name if s.category else 'Sin categoría' }}</td>
+        <td>{{ s.num_episodes or '—' }}</td>
+        <td>{{ s.num_seasons or '—' }}</td>
+        <td>
+          <a href="{{ url_for('admin.edit_series', series_id=s.id) }}" class="btn btn-sm btn-outline-primary">Editar</a>
+          <form action="{{ url_for('admin.delete_series', series_id=s.id) }}" method="post" style="display:inline;">
+            <button class="btn btn-sm btn-outline-danger" onclick="return confirm('¿Eliminar esta serie?')">Eliminar</button>
+          </form>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

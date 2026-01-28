@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+{% block title %}Usuarios - Admin{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Usuarios</h2>
+    <a href="{{ url_for('admin.new_user') }}" class="btn btn-primary btn-sm">+ Añadir usuario</a>
+  </div>
+
+  <!-- 📊 Gráfico de barras -->
+  <div class="card mb-4 shadow-sm">
+    <div class="card-body">
+      <h5 class="card-title">Tiempo total visualizado (en minutos)</h5>
+      <canvas id="viewingChart" height="120"></canvas>
+    </div>
+  </div>
+
+  <!-- 🧮 Tabla de datos -->
+  <table class="table table-hover align-middle">
+    <thead class="table-light">
+      <tr>
+        <th>Usuario</th>
+        <th>Email</th>
+        <th>Rol</th>
+        <th>Películas vistas</th>
+        <th>Series vistas</th>
+        <th>Tiempo total (min)</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for entry in user_stats %}
+        {% set user = entry.user %}
+        <tr>
+          <td>{{ user.username }}</td>
+          <td>{{ user.email }}</td>
+          <td>
+            {% if user.role == 'admin' %}
+              <span class="badge bg-danger">Admin</span>
+            {% else %}
+              <span class="badge bg-info">Cliente</span>
+            {% endif %}
+          </td>
+          <td>{{ entry.movies_watched }}</td>
+          <td>{{ entry.series_watched }}</td>
+          <td>{{ entry.total_minutes }}</td>
+          <td>
+            <a href="{{ url_for('admin.edit_user', user_id=user.id) }}" class="btn btn-sm btn-outline-primary">Editar</a>
+            {% if current_user.id != user.id %}
+            <form action="{{ url_for('admin.delete_user', user_id=user.id) }}" method="post" style="display:inline;">
+              <button type="submit" class="btn btn-sm btn-outline-danger" onclick="return confirm('¿Eliminar este usuario?')">Eliminar</button>
+            </form>
+            {% endif %}
+          </td>
+        </tr>
+      {% else %}
+        <tr><td colspan="7" class="text-center text-muted">No hay usuarios registrados.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+<!-- 🎨 Script para el gráfico -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+const ctx = document.getElementById('viewingChart').getContext('2d');
+const chart = new Chart(ctx, {
+  type: 'bar',
+  data: {
+    labels: {{ chart_labels|tojson }},
+    datasets: [{
+      label: 'Minutos vistos',
+      data: {{ chart_data|tojson }},
+      borderWidth: 1,
+      backgroundColor: 'rgba(54, 162, 235, 0.6)',
+      borderColor: 'rgba(54, 162, 235, 1)'
+    }]
+  },
+  options: {
+    responsive: true,
+    plugins: {
+      legend: { display: false },
+      title: { display: false }
+    },
+    scales: {
+      y: { beginAtZero: true, title: { display: true, text: 'Minutos' } },
+      x: { title: { display: true, text: 'Usuarios' } }
+    }
+  }
+});
+</script>
+{% endblock %}
+

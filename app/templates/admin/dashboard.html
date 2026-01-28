@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block title %}Panel de Administración{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+  <h1 class="mb-3">Panel de Administración</h1>
+  <p class="text-muted">Bienvenido, {{ current_user.username }}.</p>
+
+  <!-- Row con columnas adaptables -->
+  <div class="row text-center mt-4">
+
+    <!-- Películas -->
+    <div class="col-12 col-sm-6 col-md-3 mb-4">
+      <div class="card border-primary shadow-sm h-100">
+        <div class="card-body d-flex flex-column justify-content-between">
+          <div>
+            <h5 class="card-title text-uppercase">Películas</h5>
+            <p class="display-6">{{ movies_count }}</p>
+          </div>
+          <a href="{{ url_for('admin.list_movies') }}" class="btn btn-primary mt-3">Gestionar</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Series -->
+    <div class="col-12 col-sm-6 col-md-3 mb-4">
+      <div class="card border-success shadow-sm h-100">
+        <div class="card-body d-flex flex-column justify-content-between">
+          <div>
+            <h5 class="card-title text-uppercase">Series</h5>
+            <p class="display-6">{{ series_count }}</p>
+          </div>
+          <a href="{{ url_for('admin.list_series') }}" class="btn btn-success mt-3">Gestionar</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Categorías -->
+    <div class="col-12 col-sm-6 col-md-3 mb-4">
+      <div class="card border-warning shadow-sm h-100">
+        <div class="card-body d-flex flex-column justify-content-between">
+          <div>
+            <h5 class="card-title text-uppercase">Categorías</h5>
+            <p class="display-6">{{ categories_count }}</p>
+          </div>
+          <a href="{{ url_for('admin.list_categories') }}" class="btn btn-warning mt-3">Gestionar</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Usuarios -->
+    <div class="col-12 col-sm-6 col-md-3 mb-4">
+      <div class="card border-info shadow-sm h-100">
+        <div class="card-body d-flex flex-column justify-content-between">
+          <div>
+            <h5 class="card-title text-uppercase">Usuarios</h5>
+            <p class="display-6">{{ users_count }}</p>
+          </div>
+          <a href="{{ url_for('admin.list_users') }}" class="btn btn-info text-white mt-3">Ver usuarios</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+{% endblock %}
+
+

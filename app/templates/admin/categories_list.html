@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Categorías{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Categorías</h2>
+    <a href="{{ url_for('admin.new_category') }}" class="btn btn-success">+ Añadir Categoría</a>
+  </div>
+
+  <table class="table table-striped align-middle">
+    <thead>
+      <tr>
+        <th>Nombre</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for c in categories %}
+      <tr>
+        <td>{{ c.name }}</td>
+        <td>
+          <a href="{{ url_for('admin.edit_category', category_id=c.id) }}" class="btn btn-sm btn-outline-primary">Editar</a>
+          <form action="{{ url_for('admin.delete_category', category_id=c.id) }}" method="post" style="display:inline;">
+            <button class="btn btn-sm btn-outline-danger" onclick="return confirm('¿Eliminar esta categoría?')">Eliminar</button>
+          </form>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}
+

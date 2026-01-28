@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+
+{% block title %}Películas - PythonFlix{% endblock %}
+
+{% block content %}
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h3 mb-0">Películas</h1>
+    <small class="text-muted">{{ movies|length }} resultados</small>
+  </div>
+
+  <!-- Grid responsiva:
+       row-cols-1 → 1 columna en móviles
+       row-cols-sm-2 → 2 columnas en tablets
+       row-cols-md-3 → 3 en pantallas medianas
+       row-cols-lg-4 → 4 en grandes
+       g-4 → gutter (espaciado entre columnas) -->
+  <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-4">
+    {% for m in movies %}
+      <div class="col">
+        <!-- card: componente de Bootstrap para mostrar bloques con borde y sombra -->
+        <div class="card h-100 shadow-sm">
+          {% if m.poster_path %}
+            <img src="{{ m.poster_path }}" alt="{{ m.title }}" class="poster card-img-top">
+          {% else %}
+            <img src="{{ url_for('static', filename='img/placeholder.png') }}" alt="Sin imagen" class="poster card-img-top">
+          {% endif %}
+
+          <div class="card-body d-flex flex-column">
+            <h5 class="card-title">{{ m.title }}</h5>
+            <p class="card-subtitle text-muted mb-2">
+              {{ m.category.name if m.category else 'Sin categoría' }}
+            </p>
+            <p class="card-text truncate mb-3">{{ (m.synopsis or 'Sin sinopsis')[:160] }}</p>
+
+            <div class="mt-auto d-flex justify-content-between align-items-center">
+              <a href="{{ url_for('catalog.movie_detail', movie_id=m.id) }}" class="btn btn-primary btn-sm">Ver</a>
+              <small class="text-muted">{{ m.duration }} min</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+{% endblock %}
