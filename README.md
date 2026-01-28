@@ -20,19 +20,19 @@ Simula una plataforma básica de gestión de contenidos, aplicando conceptos de 
 ## 📸 Algunas capturas de la aplicación
 
 ### Lista de películas
-![MovieList](screenshots/movies list.png)
+![MovieList](screenshots/movies-list.png)
 
 ### Pantalla de registro
-![SignUpScreen](screenshots/sign up screen.png)
+![SignUpScreen](screenshots/sign-up-screen.png)
 
 ### Panel de control general de administrador
-![AdminControlPanel](screenshots/admin control panel.png)
+![AdminControlPanel](screenshots/admin-control-panel.png)
 
 ### Panel de control de series
-![SeriesControlPanel](screenshots/series control panel.png)
+![SeriesControlPanel](screenshots/series-control-panel.png)
 
 ### Panel de control de usuarios
-![SeriesControlPanel](screenshots/users control panel.png)
+![SeriesControlPanel](screenshots/users-control-panel.png)
 
 ## ▶️ Cómo ejecutar el proyecto
 
