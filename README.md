@@ -3,36 +3,61 @@
 
 Aplicación web desarrollada con **Flask** como proyecto final del curso de Python.
 
-Simula una plataforma básica de gestión de contenidos, aplicando conceptos de backend, rutas, templates y base de datos.
+Pythonflix simula una plataforma básica de gestión de contenidos audiovisuales, aplicando conceptos fundamentales de desarrollo backend como rutas, templates, estructura MVC y persistencia de datos.
+
+Proyecto orientado a consolidar buenas prácticas en Python y Flask.
+
+---
 
 ## 🛠️ Tecnologías utilizadas
-- Python 3
-- Flask
-- HTML / CSS
-- SQLite
 
-## 🚀 Funcionalidades
-- Estructura MVC con Flask
-- Rutas dinámicas
-- Renderizado de templates
-- Gestión básica de datos
+- **Python 3**
+- **Flask**
+- **HTML5 / CSS3**
+- **SQLite**
+- Jinja2 (templates)
 
-## 📸 Algunas capturas de la aplicación
+---
 
-### Lista de películas
-![MovieList](screenshots/movies-list.PNG)
+## 🚀 Funcionalidades principales
 
-### Pantalla de registro
-![SignUpScreen](screenshots/sign-up-screen.PNG)
+- Arquitectura **MVC** con Flask
+- Sistema de rutas dinámicas
+- Renderizado de vistas mediante templates
+- Gestión básica de datos con base de datos SQLite
+- Panel de administración
+- Gestión de películas, series y usuarios
 
-### Panel de control general de administrador
-![AdminControlPanel](screenshots/admin-control-panel.PNG)
+---
 
-### Panel de control de series
-![SeriesControlPanel](screenshots/series-control-panel.PNG)
+## 📸 Capturas de la aplicación
 
-### Panel de control de usuarios
-![SeriesControlPanel](screenshots/users-control-panel.PNG)
+### 🎞️ Lista de películas
+<p align="center">
+  <img src="screenshots/movies-list.PNG" width="750">
+</p>
+
+### 📝 Pantalla de registro
+<p align="center">
+  <img src="screenshots/sign-up-screen.PNG" width="750">
+</p>
+
+### 🛠️ Panel de control general de administrador
+<p align="center">
+  <img src="screenshots/admin-control-panel.PNG" width="750">
+</p>
+
+### 📺 Panel de control de series
+<p align="center">
+  <img src="screenshots/series-control-panel.PNG" width="750">
+</p>
+
+### 👥 Panel de control de usuarios
+<p align="center">
+  <img src="screenshots/users-control-panel.PNG" width="750">
+</p>
+
+---
 
 ## ▶️ Cómo ejecutar el proyecto
 
